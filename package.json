@@ -1,0 +1,14 @@
+{
+  "name": "edualert-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root workspace runner for EduAlert backend and frontend development servers",
+  "scripts": {
+    "dev": "concurrently --kill-others --names \"BACKEND,FRONTEND\" --prefix-colors \"cyan,green\" \"npm --prefix edualert-backend run dev\" \"npm --prefix edualert-frontend run dev\"",
+    "dev:backend": "npm --prefix edualert-backend run dev",
+    "dev:frontend": "npm --prefix edualert-frontend run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
