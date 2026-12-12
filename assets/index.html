@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduAlert | Student Support System</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">E</div>
+            <div>
+                <h2>EduAlert</h2>
+                <small>Student Support System</small>
+            </div>
+        </div>
+
+        <div class="role-switch">
+            <label>SELECT DASHBOARD</label>
+            <select id="roleSelect" onchange="switchRole()">
+                <option value="student">Student Dashboard</option>
+                <option value="university">University Dashboard</option>
+                <option value="teacher">Teacher Dashboard</option>
+            </select>
+        </div>
+
+        <nav>
+            <p class="nav-heading">MAIN MENU</p>
+            <a class="nav-link active" href="#" data-page="overview" onclick="showPage('overview',this);return false;">▦ Dashboard</a>
+
+            <a class="nav-link student-only" href="#" data-page="academics" onclick="showPage('academics',this);return false;">▤ My Academics</a>
+            <a class="nav-link student-only" href="#" data-page="report" onclick="showPage('report',this);return false;">＋ Report a Problem</a>
+            <a class="nav-link student-only" href="#" data-page="myrequests" onclick="showPage('myrequests',this);return false;">◷ My Requests</a>
+            <a class="nav-link student-only" href="#" data-page="appointments" onclick="showPage('appointments',this);return false;">💙 Counselling Appointments</a>
+
+            <a class="nav-link university-only" href="#" data-page="students" onclick="showPage('students',this);return false;">♙ Students</a>
+            <a class="nav-link university-only" href="#" data-page="earlyalerts" onclick="showPage('earlyalerts',this);return false;">⚠ Early Warnings</a>
+            <a class="nav-link university-only" href="#" data-page="requests" onclick="showPage('requests',this);return false;">▣ Support Requests</a>
+            <a class="nav-link university-only" href="#" data-page="appointmentAdmin" onclick="showPage('appointmentAdmin',this);return false;">📅 Appointment Management</a>
+
+            <p class="nav-heading teacher-only">TEACHER MENU</p>
+            <a class="nav-link teacher-only" href="#" data-page="teacherStudents" onclick="showPage('teacherStudents',this);return false;">👨‍🏫 Assigned Students</a>
+            <a class="nav-link teacher-only" href="#" data-page="teacherAttendance" onclick="showPage('teacherAttendance',this);return false;">📅 Attendance Monitoring</a>
+            <a class="nav-link teacher-only" href="#" data-page="teacherPerformance" onclick="showPage('teacherPerformance',this);return false;">📊 Academic Performance</a>
+            <a class="nav-link teacher-only" href="#" data-page="teacherReferrals" onclick="showPage('teacherReferrals',this);return false;">⚠ Support Referrals</a>
+
+            <p class="nav-heading">UNIVERSITY SUPPORT</p>
+            <a class="nav-link" href="#" data-page="departments" onclick="showPage('departments',this);return false;">▦ Departments</a>
+            <a class="nav-link" href="#" data-page="notifications" onclick="showPage('notifications',this);return false;">♧ Notifications</a>
+
+            <p class="nav-heading">ACCOUNT</p>
+            <a class="nav-link" href="#" data-page="profile" onclick="showPage('profile',this);return false;">♙ My Profile</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="help-card">
+                <h4>Need Assistance?</h4>
+                <p>Our university support team is here to help you.</p>
+                <button onclick="showPage('report')">Get Support</button>
+            </div>
+            <p class="copyright">© 2026 EduAlert</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <button class="mobile-menu" onclick="toggleSidebar()">☰</button>
+                <h2 id="pageTitle">Dashboard Overview</h2>
+                <p id="pageSubtitle">Welcome to your EduAlert portal.</p>
+            </div>
+
+            <div class="top-actions">
+                <button class="icon-button" onclick="showPage('notifications')">♧</button>
+                <div class="user-info">
+                    <div class="avatar" id="topAvatar">ST</div>
+                    <div>
+                        <strong id="topName">Student Name</strong>
+                        <small id="topRole">Student</small>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section class="page active" id="overview">
+
+            <div class="welcome-banner">
+                <div>
+                    <span class="welcome-label">EDUALERT PORTAL</span>
+                    <h1 id="welcomeTitle">Your wellbeing matters!</h1>
+                    <p id="welcomeText">Get the right support at the right time.</p>
+                </div>
+                <div class="welcome-symbol">✦</div>
+            </div>
+
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="chartTitle">Academic Performance</h3>
+                            <p>Monthly overview</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="performanceChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Student Support Overview</h3>
+                            <p>Support and wellbeing indicators</p>
+                        </div>
+                    </div>
+                    <div id="wellbeingSummary"></div>
+                </div>
+            </div>
+
+            <div class="content-grid lower-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 id="activityTitle">Recent Activity</h3>
+                            <p>Latest updates</p>
+                        </div>
+                    </div>
+                    <div id="recentActivity"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Important Notifications</h3>
+                            <p>Stay informed</p>
+                        </div>
+                    </div>
+                    <div id="dashboardNotifications"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACADEMICS -->
+        <section class="page" id="academics">
+            <div class="section-intro">
+                <h2>My Academic Progress</h2>
+                <p>Track your attendance and academic performance.</p>
+            </div>
+            <div class="stats-grid" id="academicStats"></div>
+            <div class="panel">
+                <h3>Subject-wise Performance</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Subject</th><th>Faculty</th><th>Marks</th><th>Grade</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="subjectTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORT A PROBLEM -->
+        <section class="page" id="report">
+            <div class="section-intro">
+                <h2>Report a Problem</h2>
+                <p>Share your concern with the appropriate university support department.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <form id="reportForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Student Name</label>
+                            <input type="text" id="reportName" value="Student Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="reportStudentId" value="EA2026001" readonly>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Select Department</label>
+                            <select id="departmentSelect" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Problem Category</label>
+                            <select id="problemCategory" required>
+                                <option value="">Select category</option>
+                                <option>Academic Issue</option>
+                                <option>Personal Support</option>
+                                <option>Emotional / Wellbeing Concern</option>
+                                <option>Facility Issue</option>
+                                <option>Administrative Issue</option>
+                                <option>Financial Issue</option>
+                                <option>Safety Concern</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Problem Title</label>
+                            <input type="text" id="problemTitle" placeholder="Enter a short title" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Describe Your Problem</label>
+                            <textarea id="problemDescription" rows="5" placeholder="Explain your concern..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Priority</label>
+                            <select id="problemPriority" required>
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit">Submit Support Request →</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- MY REQUESTS -->
+        <section class="page" id="myrequests">
+            <div class="section-intro">
+                <h2>My Support Requests</h2>
+                <p>Track the status of the problems you have reported.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Request ID</th><th>Problem</th><th>Department</th><th>Date</th><th>Priority</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="myRequestTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNSELLING APPOINTMENTS -->
+        <section class="page" id="appointments">
+            <div class="section-intro">
+                <h2>Counselling Appointments</h2>
+                <p>Request a counselling appointment and track its progress.</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <h2>21 Days</h2>
+                    <p>Typical Demo Wait</p>
+                    <small>Scenario reference only</small>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💙</div>
+                    <h2>Private</h2>
+                    <p>Support Request</p>
+                    <small>Demo only; not secure yet</small>
+                </div>
+            </div>
+
+            <div class="panel form-panel">
+                <h3>Request an Appointment</h3>
+                <form id="appointmentForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Reason for Appointment</label>
+                            <select id="appointmentReason" required>
+                                <option value="">Choose a reason</option>
+                                <option>Stress or Anxiety</option>
+                                <option>Academic Pressure</option>
+                                <option>Personal Concern</option>
+                                <option>Emotional Wellbeing</option>
+                                <option>Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Preferred Date</label>
+                            <input type="date" id="appointmentDate" required>
+                        </div>
+
+                        <div class="form-group full">
+                            <label>Additional Note (Optional)</label>
+                            <textarea id="appointmentNote" rows="3" placeholder="Add a note if you wish."></textarea>
+                        </div>
+                    </div>
+                    <button class="primary-button" type="submit">Request Counselling Appointment →</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>My Appointment Requests</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Appointment ID</th><th>Reason</th><th>Requested Date</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="myAppointmentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSITY STUDENTS -->
+        <section class="page" id="students">
+            <div class="section-intro">
+                <h2>Student Management</h2>
+                <p>View student academic and support indicators.</p>
+            </div>
+            <div class="panel">
+                <input class="search-input" id="studentSearch" placeholder="Search students..." oninput="renderStudents()">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Student</th><th>Student ID</th><th>Department</th><th>Attendance</th><th>Performance</th><th>Support Requests</th><th>Risk Indicator</th></tr>
+                        </thead>
+                        <tbody id="studentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- EARLY WARNINGS -->
+        <section class="page" id="earlyalerts">
+            <div class="section-intro">
+                <h2>Early Warning System</h2>
+                <p>Identify students who may benefit from timely support.</p>
+            </div>
+
+            <div class="alert-banner">
+                <strong>⚠ Early intervention matters</strong>
+                <p>Demo indicators use attendance, academic performance and repeated support requests. They are not medical diagnoses or predictions of mental-health conditions.</p>
+            </div>
+
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Student</th><th>Attendance</th><th>Performance</th><th>Support Requests</th><th>Reason</th><th>Risk Indicator</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="alertTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIVERSITY REQUESTS -->
+        <section class="page" id="requests">
+            <div class="section-intro">
+                <h2>University Support Requests</h2>
+                <p>Review and update student support requests.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>ID</th><th>Student</th><th>Problem</th><th>Department</th><th>Priority</th><th>Status</th><th>Update</th></tr>
+                        </thead>
+                        <tbody id="allRequestTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- APPOINTMENT MANAGEMENT -->
+        <section class="page" id="appointmentAdmin">
+            <div class="section-intro">
+                <h2>Counselling Appointment Management</h2>
+                <p>Review appointment requests and update their status.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Appointment ID</th><th>Student</th><th>Reason</th><th>Preferred Date</th><th>Status</th><th>Update</th></tr>
+                        </thead>
+                        <tbody id="allAppointmentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- DEPARTMENTS -->
+        <section class="page" id="departments">
+            <div class="section-intro">
+                <h2>University Support Departments</h2>
+                <p>Explore the 12 departments available to support students.</p>
+            </div>
+            <div class="department-grid" id="departmentGrid"></div>
+        </section>
+
+        <!-- TEACHER DASHBOARD PAGES -->
+        <section class="page" id="teacherStudents">
+            <div class="section-intro">
+                <h2>My Assigned Students</h2>
+                <p>Review the students assigned to your class.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Student</th><th>Student ID</th><th>Branch</th><th>Attendance</th><th>Marks</th><th>Risk Level</th></tr>
+                        </thead>
+                        <tbody id="teacherStudentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="teacherAttendance">
+            <div class="section-intro">
+                <h2>Attendance Monitoring</h2>
+                <p>Identify students who may need attendance support.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Student</th><th>Student ID</th><th>Attendance</th><th>Indicator</th></tr>
+                        </thead>
+                        <tbody id="teacherAttendanceTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="teacherPerformance">
+            <div class="section-intro">
+                <h2>Academic Performance</h2>
+                <p>Review academic progress and identify students who may need guidance.</p>
+            </div>
+            <div class="panel">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Student</th><th>Student ID</th><th>Marks</th><th>Performance</th></tr>
+                        </thead>
+                        <tbody id="teacherPerformanceTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section class="page" id="teacherReferrals">
+            <div class="section-intro">
+                <h2>Student Support Referrals</h2>
+                <p>Refer a student to the appropriate university support department.</p>
+            </div>
+
+            <div class="panel form-panel">
+                <form id="teacherReferralForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="referralStudent">Select Student</label>
+                            <select id="referralStudent" required></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="referralDepartment">Support Department</label>
+                            <select id="referralDepartment" required></select>
+                        </div>
+
+                        <div class="form-group full">
+                            <label for="referralReason">Reason for Referral</label>
+                            <textarea id="referralReason" rows="4" placeholder="Describe the concern" required></textarea>
+                        </div>
+                    </div>
+                    <button class="primary-button" type="submit">Submit Referral</button>
+                </form>
+            </div>
+
+            <div class="panel">
+                <h3>Submitted Referrals</h3>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Referral ID</th><th>Student</th><th>Department</th><th>Reason</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="teacherReferralTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- NOTIFICATIONS -->
+        <section class="page" id="notifications">
+            <div class="section-intro">
+                <h2>Notifications</h2>
+                <p>Important university announcements and updates.</p>
+            </div>
+            <div class="panel" id="notificationList"></div>
+        </section>
+
+        <!-- PROFILE -->
+        <section class="page" id="profile">
+            <div class="section-intro">
+                <h2>My Profile</h2>
+                <p>View your portal profile information.</p>
+            </div>
+            <div class="panel profile-panel">
+                <div class="profile-avatar" id="profileAvatar">ST</div>
+                <h2 id="profileName">Student Name</h2>
+                <p id="profileRole">Student</p>
+                <div class="profile-details">
+                    <p><strong>Student ID:</strong> EA2026001</p>
+                    <p><strong>Course:</strong> Computer Science</p>
+                    <p><strong>Academic Year:</strong> 2026–2027</p>
+                    <p><strong>Institution:</strong> EduAlert University</p>
+                </div>
+            </div>
+        </section>
+
+        <footer>© 2026 EduAlert. Student Early Warning & University Support System.</footer>
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
