@@ -35,14 +35,14 @@ Independent REST API backend for **EduAlert — University Student Early Warning
      cp .env.example .env
      ```
 
-4. Ensure MongoDB is running locally (or configure a MongoDB Atlas URI in `.env`).
+4. Open `.env` and add the privately shared MongoDB Atlas connection string to `MONGODB_URI` (or configure a local MongoDB URI). Teammates using MongoDB Atlas must also have **MongoDB Atlas Network Access** permission (IP allowlist access) for the cluster.
 
-5. Seed the 12 official university support departments:
+5. *(Optional, only on a fresh empty database)* Seed the 12 official university support departments:
    ```bash
    npm run seed:departments
    ```
 
-6. Start the server:
+6. Start the server (and start `edualert-frontend` with `npm run dev` in a separate terminal):
    - **Production**:
      ```bash
      npm start
@@ -60,8 +60,8 @@ Independent REST API backend for **EduAlert — University Student Early Warning
 | --- | --- | --- | --- |
 | `PORT` | No | `5000` | HTTP port the Express server listens on |
 | `NODE_ENV` | No | `development` | Runtime environment (`development`, `production`, etc.) |
-| `MONGODB_URI` | **Yes** | — | MongoDB connection URI (e.g. `mongodb://127.0.0.1:27017/edualert`) |
-| `CORS_ORIGIN` | No | `*` | Allowed CORS origin(s), comma-separated or `*` |
+| `MONGODB_URI` | **Yes** | — | Privately shared MongoDB Atlas connection string (or local MongoDB URI) |
+| `CORS_ORIGIN` | No | `*` | Allowed CORS origin(s), e.g. `http://localhost:5173` |
 
 ---
 

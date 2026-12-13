@@ -1,3 +1,4 @@
+const dns = require("dns");
 const mongoose = require("mongoose");
 
 /**
@@ -9,6 +10,18 @@ const connectDB = async () => {
 
     if (!mongoUri) {
         throw new Error("MONGODB_URI is not defined in environment variables.");
+    }
+
+    // On some Windows setups Node's DNS resolver defaults to loopback (127.0.0.1),
+    // which rejects SRV lookups needed by mongodb+srv:// Atlas URIs.
+    if (mongoUri.startsWith("mongodb+srv://")) {
+        const currentDns = dns.getServers();
+        const onlyLoopback =
+            currentDns.length > 0 &&
+            currentDns.every(ip => ip === "127.0.0.1" || ip === "::1");
+        if (onlyLoopback) {
+            dns.setServers(["8.8.8.8", "1.1.1.1"]);
+        }
     }
 
     const conn = await mongoose.connect(mongoUri);
